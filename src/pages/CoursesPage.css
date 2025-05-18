@@ -1,0 +1,128 @@
+.courses-page {
+  padding-top: 70px;
+}
+
+.courses-hero {
+  background: linear-gradient(to bottom, var(--primary-600), var(--primary-700));
+  padding: var(--spacing-16) 0;
+  color: white;
+  text-align: center;
+}
+
+.courses-hero h1 {
+  color: white;
+  font-size: 2.5rem;
+  margin-bottom: var(--spacing-4);
+}
+
+.courses-hero p {
+  color: white;
+  opacity: 0.9;
+  font-size: 1.125rem;
+  max-width: 700px;
+  margin: 0 auto;
+}
+
+.courses-content {
+  display: grid;
+  grid-template-columns: 280px 1fr;
+  gap: var(--spacing-8);
+  padding: var(--spacing-8) 0;
+}
+
+.courses-sidebar {
+  position: sticky;
+  top: 90px;
+  height: fit-content;
+}
+
+.filter-section {
+  background-color: white;
+  padding: var(--spacing-6);
+  border-radius: var(--border-radius-lg);
+  box-shadow: var(--shadow-md);
+}
+
+.filter-section h3 {
+  margin-bottom: var(--spacing-6);
+  font-size: 1.25rem;
+  color: var(--gray-900);
+  position: relative;
+  padding-bottom: var(--spacing-2);
+}
+
+.filter-section h3:after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 40px;
+  height: 2px;
+  background: var(--primary-500);
+}
+
+.courses-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  margin-bottom: var(--spacing-6);
+}
+
+.courses-header h2 {
+  font-size: 1.75rem;
+  margin: 0;
+}
+
+.courses-header p {
+  color: var(--gray-600);
+}
+
+.courses-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: var(--spacing-6);
+}
+
+.no-courses {
+  background-color: white;
+  padding: var(--spacing-8);
+  border-radius: var(--border-radius-lg);
+  text-align: center;
+  box-shadow: var(--shadow-md);
+}
+
+.no-courses p {
+  margin-bottom: var(--spacing-4);
+  color: var(--gray-600);
+}
+
+@media (max-width: 1024px) {
+  .courses-content {
+    grid-template-columns: 220px 1fr;
+    gap: var(--spacing-6);
+  }
+  
+  .courses-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+@media (max-width: 768px) {
+  .courses-content {
+    grid-template-columns: 1fr;
+  }
+  
+  .courses-sidebar {
+    position: static;
+    margin-bottom: var(--spacing-6);
+  }
+  
+  .courses-grid {
+    grid-template-columns: 1fr;
+  }
+  
+  .courses-header {
+    flex-direction: column;
+    gap: var(--spacing-2);
+  }
+}
