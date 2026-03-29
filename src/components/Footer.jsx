@@ -12,15 +12,12 @@ function Footer() {
             <h3>YogaTren</h3>
             <p>Transforming lives through the practice of yoga, one breath at a time.</p>
             <div className="contact">
-              <p><span>Email:</span> info@yogatren.com</p>
-              <p><span>Phone:</span> +1 (123) 456-7890</p>
-              <p><span>Address:</span> 123 Zen Street, Mindful City</p>
+              <p><span>Email:</span> sanjay@yogatren.com</p>
+              <p><span>Phone:</span> 9361799097</p>
+              <p><span>Address:</span> Coimbatore ,pollachi</p>
             </div>
             <div className="socials">
-              <a href="#" className="social-icon">FB</a>
-              <a href="#" className="social-icon">IG</a>
-              <a href="#" className="social-icon">TW</a>
-              <a href="#" className="social-icon">YT</a>
+             
             </div>
           </div>
           

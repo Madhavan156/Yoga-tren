@@ -1,16 +1,12 @@
 import { useState, useEffect } from 'react'
 import { Link, useLocation } from 'react-router-dom'
-import { useAuth } from '../contexts/AuthContext'
-import { useCart } from '../contexts/CartContext'
 import './Header.css'
 
 function Header() {
   const [isScrolled, setIsScrolled] = useState(false)
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false)
-  const { user, logout } = useAuth()
-  const { itemCount } = useCart()
   const location = useLocation()
-  
+
   useEffect(() => {
     const handleScroll = () => {
       if (window.scrollY > 10) {
@@ -19,15 +15,15 @@ function Header() {
         setIsScrolled(false)
       }
     }
-    
+
     window.addEventListener('scroll', handleScroll)
     return () => window.removeEventListener('scroll', handleScroll)
   }, [])
-  
+
   useEffect(() => {
     setMobileMenuOpen(false)
   }, [location])
-  
+
   return (
     <header className={`header ${isScrolled ? 'scrolled' : ''}`}>
       <div className="container">
@@ -44,35 +40,12 @@ function Header() {
               <li><Link to="/courses">Courses</Link></li>
               <li><Link to="/gallery">Gallery</Link></li>
               <li><Link to="/faq">FAQ</Link></li>
-              
-              {user ? (
-                <>
-                  <li className="nav-item-highlight">
-                    <Link to="/my-courses">My Courses</Link>
-                  </li>
-                  <li>
-                    <button onClick={logout} className="nav-button">Logout</button>
-                  </li>
-                </>
-              ) : (
-                <>
-                  <li>
-                    <Link to="/login">Login</Link>
-                  </li>
-                  <li className="nav-item-highlight">
-                    <Link to="/signup">Sign Up</Link>
-                  </li>
-                </>
-              )}
-              
-              {itemCount > 0 && (
-                <li className="cart-icon">
-                  <Link to="/checkout">
-                    <span className="material-icons">shopping_cart</span>
-                    <span className="cart-count">{itemCount}</span>
-                  </Link>
-                </li>
-              )}
+              <li>
+                <Link to="/login">Login</Link>
+              </li>
+              <li className="nav-item-highlight">
+                <Link to="/signup">Sign Up</Link>
+              </li>
             </ul>
           </nav>
           

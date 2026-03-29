@@ -1,32 +1,15 @@
 import { Link } from 'react-router-dom'
-import { useAuth } from '../contexts/AuthContext'
-import { useCart } from '../contexts/CartContext'
 import './CourseCard.css'
 
 function CourseCard({ course }) {
-  const { user, isEnrolled } = useAuth()
-  const { addToCart } = useCart()
-  
   const handleAddToCart = (e) => {
     e.preventDefault()
     e.stopPropagation()
     
-    if (!user) {
-      // Redirect to login if not authenticated
-      window.location.href = '/login'
-      return
-    }
-    
-    if (addToCart(course)) {
-      // Show success notification (could be enhanced with a toast library)
-      alert('Course added to cart!')
-    } else {
-      alert('Course is already in your cart')
-    }
+    // Simple cart functionality - just show alert
+    alert('Course added to cart! (Demo functionality)')
   }
-  
-  const enrolled = user && isEnrolled(course.id)
-  
+
   return (
     <div className="course-card">
       <div className="course-card-image">
@@ -51,23 +34,17 @@ function CourseCard({ course }) {
         <div className="course-card-footer">
           <div className="course-card-price">${course.price}</div>
           
-          {enrolled ? (
-            <Link to={`/my-courses`} className="btn-secondary">
-              Continue Learning
+          <div className="course-card-actions">
+            <button 
+              onClick={handleAddToCart}
+              className="btn-primary"
+            >
+              Add to Cart
+            </button>
+            <Link to={`/courses/${course.id}`} className="btn-outline">
+              Details
             </Link>
-          ) : (
-            <div className="course-card-actions">
-              <button 
-                onClick={handleAddToCart} 
-                className="btn-primary"
-              >
-                {user ? 'Add to Cart' : 'Login to Enroll'}
-              </button>
-              <Link to={`/courses/${course.id}`} className="btn-outline">
-                Details
-              </Link>
-            </div>
-          )}
+          </div>
         </div>
       </div>
     </div>

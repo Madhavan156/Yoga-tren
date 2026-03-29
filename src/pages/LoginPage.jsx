@@ -1,6 +1,5 @@
 import { useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
-import { useAuth } from '../contexts/AuthContext'
 import './AuthPages.css'
 
 function LoginPage() {
@@ -8,29 +7,39 @@ function LoginPage() {
   const [password, setPassword] = useState('')
   const [error, setError] = useState('')
   const [loading, setLoading] = useState(false)
-  const { login } = useAuth()
   const navigate = useNavigate()
-  
+
   const handleSubmit = async (e) => {
     e.preventDefault()
-    
+
+    // Basic validation
     if (!email || !password) {
       setError('Please fill in all fields')
       return
     }
-    
+
+    if (!email.includes('@')) {
+      setError('Please enter a valid email address')
+      return
+    }
+
     try {
       setError('')
       setLoading(true)
-      await login(email, password)
-      navigate('/courses')
+      
+      // Simulate login process
+      setTimeout(() => {
+        setLoading(false)
+        alert('Login successful! (Demo functionality)')
+        navigate('/courses')
+      }, 1000)
+      
     } catch (err) {
-      setError('Failed to log in. ' + err.message)
-    } finally {
+      setError('Login failed. Please try again.')
       setLoading(false)
     }
   }
-  
+
   return (
     <div className="auth-page">
       <div className="auth-container">
@@ -67,16 +76,8 @@ function LoginPage() {
               />
             </div>
             
-            <div className="form-group">
-              <p className="text-small">
-                <em>
-                  Demo credentials: <strong>demo@example.com / password123</strong>
-                </em>
-              </p>
-            </div>
-            
             <button 
-              type="submit" 
+              type="submit"
               className="btn btn-primary btn-block"
               disabled={loading}
             >

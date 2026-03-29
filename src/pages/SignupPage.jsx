@@ -1,6 +1,5 @@
 import { useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
-import { useAuth } from '../contexts/AuthContext'
 import './AuthPages.css'
 
 function SignupPage() {
@@ -10,39 +9,49 @@ function SignupPage() {
   const [confirmPassword, setConfirmPassword] = useState('')
   const [error, setError] = useState('')
   const [loading, setLoading] = useState(false)
-  const { signup } = useAuth()
   const navigate = useNavigate()
-  
+
   const handleSubmit = async (e) => {
     e.preventDefault()
-    
+
+    // Basic validation
     if (!name || !email || !password || !confirmPassword) {
       setError('Please fill in all fields')
       return
     }
-    
+
+    if (!email.includes('@')) {
+      setError('Please enter a valid email address')
+      return
+    }
+
     if (password !== confirmPassword) {
       setError('Passwords do not match')
       return
     }
-    
+
     if (password.length < 6) {
       setError('Password must be at least 6 characters')
       return
     }
-    
+
     try {
       setError('')
       setLoading(true)
-      await signup(name, email, password)
-      navigate('/courses')
+      
+      // Simulate signup process
+      setTimeout(() => {
+        setLoading(false)
+        alert('Account created successfully! (Demo functionality)')
+        navigate('/courses')
+      }, 1000)
+      
     } catch (err) {
-      setError('Failed to create an account. ' + err.message)
-    } finally {
+      setError('Failed to create account. Please try again.')
       setLoading(false)
     }
   }
-  
+
   return (
     <div className="auth-page">
       <div className="auth-container">
@@ -114,7 +123,7 @@ function SignupPage() {
             </div>
             
             <button 
-              type="submit" 
+              type="submit"
               className="btn btn-primary btn-block"
               disabled={loading}
             >

@@ -1,7 +1,5 @@
 import { useState, useEffect } from 'react'
 import { useParams, useNavigate } from 'react-router-dom'
-import { useAuth } from '../contexts/AuthContext'
-import { useCart } from '../contexts/CartContext'
 import courses from '../data/courses'
 import faqs from '../data/faqs'
 import './CourseDetailsPage.css'
@@ -9,41 +7,33 @@ import './CourseDetailsPage.css'
 function CourseDetailsPage() {
   const { id } = useParams()
   const navigate = useNavigate()
-  const { user, isEnrolled } = useAuth()
-  const { addToCart } = useCart()
   
   const [course, setCourse] = useState(null)
   const [loading, setLoading] = useState(true)
   const [activeTab, setActiveTab] = useState('overview')
   const [selectedAccordion, setSelectedAccordion] = useState(null)
-  
+
   useEffect(() => {
     // Find course by ID
     const foundCourse = courses.find(c => c.id === id)
-    
+
     if (foundCourse) {
       setCourse(foundCourse)
     } else {
       // Course not found, redirect to courses page
       navigate('/courses')
     }
-    
+
     setLoading(false)
-    
+
     // Scroll to top
     window.scrollTo(0, 0)
   }, [id, navigate])
-  
+
   const handleEnroll = () => {
-    if (!user) {
-      navigate('/login')
-      return
-    }
-    
-    addToCart(course)
-    navigate('/checkout')
+    alert('Course enrollment successful! (Demo functionality)')
   }
-  
+
   const toggleAccordion = (index) => {
     if (selectedAccordion === index) {
       setSelectedAccordion(null)
@@ -51,7 +41,7 @@ function CourseDetailsPage() {
       setSelectedAccordion(index)
     }
   }
-  
+
   if (loading) {
     return (
       <div className="loading-container">
@@ -60,13 +50,11 @@ function CourseDetailsPage() {
       </div>
     )
   }
-  
+
   if (!course) {
     return null
   }
-  
-  const enrolled = user && isEnrolled(course.id)
-  
+
   return (
     <div className="course-details-page">
       <div className="course-header">
@@ -96,21 +84,12 @@ function CourseDetailsPage() {
             <div className="course-actions">
               <div className="course-price">${course.price}</div>
               
-              {enrolled ? (
-                <button 
-                  className="btn btn-primary"
-                  onClick={() => navigate('/my-courses')}
-                >
-                  Go to Course
-                </button>
-              ) : (
-                <button 
-                  className="btn btn-primary"
-                  onClick={handleEnroll}
-                >
-                  {user ? 'Enroll Now' : 'Login to Enroll'}
-                </button>
-              )}
+              <button 
+                className="btn btn-primary"
+                onClick={handleEnroll}
+              >
+                Enroll Now
+              </button>
             </div>
           </div>
         </div>
@@ -175,7 +154,7 @@ function CourseDetailsPage() {
                 <div className="curriculum-accordion">
                   {course.curriculum.map((week, index) => (
                     <div 
-                      key={index} 
+                      key={index}
                       className={`accordion-item ${selectedAccordion === index ? 'active' : ''}`}
                     >
                       <div 
@@ -197,14 +176,9 @@ function CourseDetailsPage() {
                                   <span className="lesson-title">{lesson.title}</span>
                                   <span className="lesson-duration">{lesson.duration}</span>
                                 </div>
-                                
-                                {enrolled ? (
-                                  <a href="#" className="btn-outline btn-sm">Watch</a>
-                                ) : (
-                                  <span className="lesson-locked">
-                                    <span className="material-icons">lock</span>
-                                  </span>
-                                )}
+                                <span className="lesson-locked">
+                                  <span className="material-icons">lock</span>
+                                </span>
                               </li>
                             ))}
                           </ul>
@@ -223,7 +197,7 @@ function CourseDetailsPage() {
                 <div className="faq-accordion">
                   {faqs.slice(0, 5).map((faq, index) => (
                     <div 
-                      key={faq.id} 
+                      key={faq.id}
                       className={`accordion-item ${selectedAccordion === index ? 'active' : ''}`}
                     >
                       <div 
@@ -257,21 +231,12 @@ function CourseDetailsPage() {
               transformative yoga experience.
             </p>
             
-            {enrolled ? (
-              <button 
-                className="btn btn-primary btn-block"
-                onClick={() => navigate('/my-courses')}
-              >
-                Continue Learning
-              </button>
-            ) : (
-              <button 
-                className="btn btn-primary btn-block"
-                onClick={handleEnroll}
-              >
-                {user ? `Enroll for $${course.price}` : 'Login to Enroll'}
-              </button>
-            )}
+            <button 
+              className="btn btn-primary btn-block"
+              onClick={handleEnroll}
+            >
+              Enroll for ${course.price}
+            </button>
           </div>
         </div>
       </div>
